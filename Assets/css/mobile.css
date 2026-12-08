@@ -1,0 +1,1506 @@
+/* Mobile and tablet layout overrides. Loaded after the desktop and editorial styles. */
+@media (max-width: 800px) {
+	:root {
+		scroll-padding-top: 72px;
+	}
+	html,
+	body {
+		max-width: 100%;
+		overflow-x: clip;
+	}
+	img,
+	svg {
+		max-width: 100%;
+	}
+
+	/* Compact header with a usable dropdown menu. */
+	.header {
+		position: sticky !important;
+		top: 0;
+		z-index: 1000;
+		height: 64px !important;
+	}
+	.header-inner {
+		display: flex !important;
+		justify-content: space-between;
+		width: calc(100% - clamp(20px, 5vw, 36px)) !important;
+		height: 64px !important;
+		min-height: 64px !important;
+		gap: clamp(5px, 2vw, 10px);
+	}
+	.header .brand {
+		min-width: 0;
+		flex: 1 1 auto;
+	}
+	.brand-wordmark {
+		font-size: clamp(20px, 6.5vw, 30px) !important;
+		white-space: nowrap;
+	}
+	.header .menu-toggle {
+		display: grid !important;
+		order: 4;
+		width: 38px;
+		height: 38px;
+		flex: 0 0 38px;
+		place-content: center;
+		gap: 5px;
+		margin: 0;
+	}
+	.header .menu-toggle i {
+		display: block;
+		width: 18px;
+		height: 2px;
+	}
+	.header .theme-toggle {
+		display: inline-flex !important;
+		width: auto !important;
+		min-width: 38px;
+		height: 38px !important;
+		flex: 0 0 auto;
+		align-items: center;
+		justify-content: center;
+		gap: 7px;
+		margin: 0 0 0 auto !important;
+		padding: 0 10px !important;
+		border-radius: 999px !important;
+	}
+	.header .theme-toggle-label {
+		display: inline;
+		font-size: 11px;
+		white-space: nowrap;
+	}
+	.header .header-cta {
+		display: inline-flex !important;
+		min-width: 0 !important;
+		height: 38px !important;
+		min-height: 38px !important;
+		margin: 0 !important;
+		padding: 0 12px !important;
+		font-size: 11px !important;
+		white-space: nowrap;
+	}
+	.header .header-cta i {
+		display: none;
+	}
+	.header .nav-links,
+	.header .nav-links.open {
+		position: absolute !important;
+		top: calc(100% + 7px) !important;
+		right: 0 !important;
+		left: auto !important;
+		width: min(270px, calc(100vw - 28px));
+		max-height: calc(100svh - 82px);
+		overflow: auto;
+		flex-direction: column !important;
+		align-items: stretch !important;
+		gap: 3px !important;
+		padding: 9px !important;
+		border: 1px solid rgba(42, 52, 72, 0.14) !important;
+		border-radius: 16px !important;
+		background: #fffdf9 !important;
+		box-shadow: 0 16px 38px rgba(22, 28, 40, 0.18) !important;
+		transform: none !important;
+	}
+	.header .nav-links:not(.open) {
+		display: none !important;
+	}
+	.header .nav-links.open {
+		display: flex !important;
+	}
+	.header .nav-links a {
+		display: flex !important;
+		min-height: 42px;
+		align-items: center;
+		gap: 11px !important;
+		padding: 9px 12px !important;
+		border-radius: 10px;
+		font-size: 14px !important;
+	}
+	.header .nav-links a i {
+		width: 17px !important;
+		font-size: 14px !important;
+	}
+	html[data-theme="dark"] .header .nav-links.open {
+		border-color: rgba(255, 255, 255, 0.14) !important;
+		background: #171b25 !important;
+	}
+	html[data-theme="dark"] .header .nav-links a {
+		color: #f1eee8 !important;
+	}
+
+	/* Hero content becomes a centered vertical composition. */
+	.hero.hero-stage.hero-editorial,
+	.hero-editorial .hero-inner {
+		width: 100% !important;
+		min-height: max(740px, calc(100svh - 64px)) !important;
+	}
+	.hero-editorial .hero-inner {
+		position: relative;
+		display: block !important;
+		padding: 0 20px !important;
+	}
+	.hero-editorial .hero-greeting {
+		top: 8% !important;
+		left: 50% !important;
+		max-width: 100%;
+		font-size: clamp(66px, 17vw, 112px) !important;
+	}
+	.hero-editorial .hero-photo-wrap {
+		top: 39% !important;
+		left: 50% !important;
+		width: min(100%, 440px) !important;
+		height: 56% !important;
+		transform: translate(-50%, -50%) !important;
+	}
+	.hero-editorial .hero-photo {
+		width: auto !important;
+		height: 100% !important;
+		max-width: 100% !important;
+		object-fit: contain !important;
+		object-position: center bottom !important;
+	}
+	.hero-editorial .availability {
+		z-index: 3;
+		top: 59% !important;
+		left: 0 !important;
+		max-width: calc(100% - 8px);
+		padding: 9px 12px !important;
+		font-size: 9px !important;
+		white-space: normal !important;
+	}
+	.hero-editorial h1 {
+		bottom: 17% !important;
+		left: 0 !important;
+		width: 100% !important;
+		font-size: clamp(51px, 14.2vw, 82px) !important;
+		line-height: 0.82 !important;
+	}
+	.hero-editorial .hero-side-copy {
+		display: none !important;
+	}
+	.hero-editorial .hero-actions {
+		bottom: 7.5% !important;
+		left: 0 !important;
+		display: flex !important;
+		flex-flow: row wrap;
+		gap: 7px !important;
+	}
+	.hero-editorial .hero-actions a {
+		min-height: 34px !important;
+		padding: 0 11px !important;
+		font-size: 10px !important;
+	}
+	.hero-editorial .hero-socials {
+		right: 0 !important;
+		bottom: 2% !important;
+		left: auto !important;
+		display: flex !important;
+		flex-direction: row !important;
+		gap: 7px !important;
+		margin: 0 !important;
+		transform: none !important;
+	}
+	.hero-editorial .hero-socials > a {
+		width: 32px !important;
+		height: 32px !important;
+		min-width: 32px !important;
+		min-height: 32px !important;
+		flex-basis: 32px !important;
+	}
+	.hero-editorial .hero-socials img,
+	.hero-editorial .hero-socials .linkedin-mark,
+	.hero-editorial .hero-socials .instagram-mark {
+		width: 17px !important;
+		height: 17px !important;
+		max-width: 17px !important;
+		max-height: 17px !important;
+		font-size: 15px !important;
+	}
+	.hero-editorial .hero-scroll-cue {
+		display: none !important;
+	}
+
+	/* Keep section widths and card layouts inside the phone viewport. */
+	.section {
+		padding-top: 56px !important;
+		padding-bottom: 56px !important;
+	}
+	.section-inner,
+	.work-inner,
+	.contact-inner {
+		width: calc(100% - 32px) !important;
+		max-width: 100% !important;
+	}
+	.work-heading {
+		gap: 10px;
+	}
+	.work-heading .eyebrow {
+		font-size: 11px;
+		letter-spacing: 1.4px;
+	}
+
+	.about .section-inner {
+		padding-inline: 0 !important;
+	}
+	.about-layout {
+		display: grid !important;
+		grid-template-columns: minmax(0, 1fr) !important;
+		gap: 22px !important;
+	}
+	.about-portrait {
+		width: clamp(104px, 30vw, 142px) !important;
+		height: auto !important;
+		min-height: 0 !important;
+		aspect-ratio: 1;
+		margin: 0 auto !important;
+	}
+	.about-portrait .portrait-ring {
+		width: 100% !important;
+		height: 100% !important;
+	}
+	.about-content {
+		min-width: 0;
+	}
+	.about-header h2 {
+		font-size: clamp(30px, 8vw, 42px) !important;
+	}
+	.about-header > p,
+	.about-copy p {
+		font-size: 14px !important;
+		line-height: 1.65 !important;
+	}
+	.about-copy {
+		display: grid;
+		gap: 9px;
+	}
+	.about-focus-cards {
+		display: grid !important;
+		grid-template-columns: minmax(0, 1fr) !important;
+		gap: 10px !important;
+		margin-top: 20px !important;
+	}
+	.about-focus-cards article {
+		min-width: 0;
+		padding: 15px !important;
+	}
+	.about-focus-cards h3 {
+		font-size: 15px !important;
+	}
+	.about-focus-cards p {
+		font-size: 12px !important;
+		line-height: 1.45 !important;
+	}
+	.about-socials {
+		display: grid !important;
+		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+		gap: 8px !important;
+	}
+	.about-socials a {
+		min-width: 0;
+		justify-content: center;
+		padding-inline: 8px !important;
+		font-size: 11px !important;
+	}
+
+	.skills .section-inner {
+		width: calc(100% - 28px) !important;
+		padding-inline: 0 !important;
+	}
+	.skills-map {
+		display: flex !important;
+		flex-direction: column;
+		gap: 22px !important;
+		width: 100% !important;
+	}
+	.skills-root {
+		width: 100% !important;
+		min-width: 0 !important;
+		margin: 0 !important;
+		padding: 0 !important;
+	}
+	.skills-root > strong {
+		width: 100% !important;
+		min-height: 62px !important;
+		margin-top: 12px !important;
+		font-size: 21px !important;
+	}
+	.skill-branches {
+		display: grid !important;
+		grid-template-columns: minmax(0, 1fr) !important;
+		gap: 16px !important;
+		width: 100% !important;
+		margin: 0 !important;
+	}
+	.skill-branches::before,
+	.skill-branches::after,
+	.skill-branch::before,
+	.skills-root::after,
+	.skill-foundations::before,
+	.skill-foundations::after {
+		display: none !important;
+		content: none !important;
+	}
+	.skill-branch,
+	.skill-foundations {
+		width: 100% !important;
+		min-width: 0 !important;
+		margin: 0 !important;
+		padding: 16px !important;
+	}
+	.skill-branch-heading {
+		gap: 10px !important;
+	}
+	.skill-branch-heading h3 {
+		font-size: 16px !important;
+	}
+	.skill-branch-heading p {
+		font-size: 12px !important;
+		line-height: 1.5 !important;
+	}
+	.skill-chips {
+		display: flex !important;
+		flex-wrap: wrap !important;
+		gap: 7px !important;
+	}
+	.skill-branch .skill-chips > span {
+		min-height: 35px !important;
+		gap: 6px !important;
+		padding: 5px 8px !important;
+		font-size: 11px !important;
+	}
+	.skill-branch .skill-chips > span img,
+	.skill-branch .skill-chips > span > i,
+	.skill-branch .skill-chips > span .skill-glyph,
+	.skill-branch .skill-chips > span .skill-glyph svg {
+		width: 21px !important;
+		height: 21px !important;
+	}
+	.skill-branch .skill-chips > span > b {
+		font-size: 11px !important;
+	}
+	.skills-learning {
+		display: flex !important;
+		flex-wrap: wrap;
+		gap: 10px !important;
+		padding: 14px !important;
+	}
+	.skills-learning .learning-pills {
+		display: flex !important;
+		flex-wrap: wrap;
+		gap: 7px !important;
+		width: 100%;
+	}
+	.skills-learning .learning-pills > span {
+		font-size: 11px !important;
+	}
+
+	.work-inner {
+		display: grid !important;
+		grid-template-columns: minmax(0, 1fr) !important;
+		gap: 18px !important;
+	}
+	.work-copy-column {
+		min-width: 0 !important;
+		width: 100% !important;
+	}
+	.work-visual {
+		display: none !important;
+	}
+	.github-section-title {
+		font-size: clamp(27px, 8vw, 42px) !important;
+		line-height: 1.08 !important;
+	}
+	.work-intro {
+		font-size: 14px !important;
+		line-height: 1.6 !important;
+	}
+	.github-feature-card {
+		display: grid !important;
+		grid-template-columns: minmax(0, 1fr) !important;
+		gap: 17px !important;
+		padding: 15px !important;
+	}
+	.github-profile-panel {
+		display: grid !important;
+		grid-template-columns: 72px minmax(0, 1fr) !important;
+		gap: 12px !important;
+		padding: 0 0 15px !important;
+		border-right: 0 !important;
+		border-bottom: 1px solid rgba(126, 140, 176, 0.24) !important;
+	}
+	.github-logo {
+		width: 72px !important;
+		height: 72px !important;
+		padding: 4px !important;
+	}
+	.github-feature-copy {
+		min-width: 0 !important;
+	}
+	.github-feature-copy h3 {
+		font-size: 19px !important;
+		overflow-wrap: anywhere;
+	}
+	.github-handle {
+		font-size: 13px !important;
+	}
+	.github-feature-copy p {
+		font-size: 12px !important;
+		line-height: 1.45 !important;
+	}
+	.github-profile-actions {
+		display: flex !important;
+		flex-wrap: wrap;
+		align-items: flex-start !important;
+		gap: 8px !important;
+	}
+	.github-cta {
+		max-width: 100%;
+		min-height: 39px !important;
+		gap: 8px !important;
+		padding: 5px 10px !important;
+		font-size: 12px !important;
+	}
+	.github-cta-label {
+		white-space: normal;
+	}
+	.github-stats {
+		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+		gap: 8px !important;
+	}
+	.github-stats > div {
+		min-width: 0;
+		grid-template-columns: 30px minmax(0, 1fr) !important;
+		gap: 6px !important;
+		padding: 8px !important;
+	}
+	.github-stats > div > i {
+		width: 29px !important;
+		height: 29px !important;
+		font-size: 15px !important;
+	}
+	.github-stat-copy strong {
+		font-size: 15px !important;
+	}
+	.github-stat-copy small {
+		font-size: 9px !important;
+	}
+	.github-tech-title {
+		font-size: 17px !important;
+	}
+	.github-tech-icons {
+		gap: 6px !important;
+	}
+	.github-tech-icons span {
+		min-height: 32px !important;
+		gap: 6px !important;
+		padding: 4px 7px !important;
+	}
+	.github-tech-icons img {
+		width: 19px !important;
+		height: 19px !important;
+	}
+	.github-tech-icons b {
+		font-size: 10px !important;
+	}
+	.github-contribution-card {
+		grid-template-columns: minmax(0, 1fr) !important;
+		gap: 13px !important;
+		padding: 14px !important;
+	}
+	.contribution-intro {
+		min-height: 0 !important;
+		gap: 10px !important;
+		padding: 0 0 12px !important;
+		border-right: 0 !important;
+		border-bottom: 1px solid rgba(126, 140, 176, 0.25) !important;
+	}
+	.contribution-intro h3 {
+		font-size: 15px !important;
+		white-space: normal !important;
+	}
+	.contribution-intro p {
+		font-size: 11px !important;
+	}
+	.contribution-calendar {
+		max-width: 100%;
+		overflow-x: auto !important;
+	}
+	.contribution-months,
+	.contribution-chart {
+		min-width: 610px !important;
+	}
+	.repository-heading {
+		display: flex !important;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 8px;
+	}
+	.repository-heading .eyebrow {
+		font-size: 10px !important;
+	}
+	.repository-heading > a {
+		font-size: 12px !important;
+	}
+	.repository-grid {
+		gap: 9px !important;
+	}
+	.repository-row {
+		max-width: 100%;
+	}
+	.repository-track {
+		gap: 9px !important;
+	}
+	.repository-set {
+		gap: 9px !important;
+		padding-right: 9px !important;
+	}
+	.repository-card {
+		width: min(76vw, 285px) !important;
+		min-width: min(76vw, 285px) !important;
+		min-height: 125px !important;
+		padding: 13px !important;
+		border-radius: 15px !important;
+	}
+	.repository-card-top {
+		gap: 8px !important;
+	}
+	.repository-title {
+		overflow-wrap: anywhere;
+		font-size: 13px !important;
+	}
+	.repository-card > p {
+		font-size: 11px !important;
+		line-height: 1.4 !important;
+	}
+	.repository-meta {
+		flex-wrap: wrap;
+		gap: 7px 10px !important;
+		font-size: 10px !important;
+	}
+
+	.contact {
+		padding: 54px 0 45px !important;
+	}
+	.contact-inner {
+		grid-template-columns: minmax(0, 1fr) !important;
+		gap: 22px !important;
+	}
+	.contact-intro h2 {
+		font-size: clamp(44px, 13vw, 64px) !important;
+	}
+	.contact-invite {
+		font-size: 14px !important;
+		line-height: 1.55 !important;
+	}
+	.contact-highlights {
+		gap: 10px !important;
+		margin-top: 18px !important;
+	}
+	.contact-highlights strong {
+		font-size: 12px !important;
+	}
+	.contact-highlights small {
+		font-size: 10px !important;
+	}
+	.contact-form {
+		min-width: 0 !important;
+		padding: 15px !important;
+		border-radius: 17px !important;
+	}
+	.contact-form-fields {
+		grid-template-columns: minmax(0, 1fr) !important;
+		gap: 11px !important;
+	}
+	.contact-form-fields .message-field {
+		grid-column: auto !important;
+	}
+	.contact-form-fields input,
+	.contact-form-fields textarea {
+		min-width: 0;
+		font-size: 16px !important;
+	}
+	.contact-form-fields textarea {
+		min-height: 120px;
+	}
+	.contact-channel-row {
+		grid-column: 1 !important;
+		grid-auto-flow: column !important;
+		grid-auto-columns: minmax(210px, 78vw) !important;
+		grid-template-columns: none !important;
+		max-width: 100%;
+		overflow-x: auto !important;
+		padding: 2px 2px 10px !important;
+		scroll-snap-type: x mandatory;
+	}
+	.contact-channel-card {
+		min-height: 78px !important;
+		padding: 11px !important;
+		scroll-snap-align: start;
+	}
+
+	.footer-main {
+		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+		gap: 23px 15px !important;
+		width: calc(100% - 32px) !important;
+		padding: 38px 0 132px !important;
+	}
+	.footer-brand-block {
+		grid-column: 1 / -1 !important;
+	}
+	.footer-wordmark-small {
+		font-size: 30px !important;
+	}
+	.footer-column {
+		min-width: 0;
+		gap: 9px !important;
+	}
+	.footer-column h2 {
+		font-size: 12px !important;
+	}
+	.footer-column a,
+	.footer-column button {
+		font-size: 12px !important;
+	}
+	.footer-landscape {
+		height: 190px !important;
+	}
+	.footer-snow-image {
+		object-fit: cover !important;
+		object-position: center bottom !important;
+	}
+	.footer-bottom {
+		display: flex !important;
+		flex-wrap: wrap;
+		gap: 6px 16px !important;
+		width: calc(100% - 32px) !important;
+		padding: 10px 0 14px !important;
+		font-size: 10px !important;
+	}
+}
+
+@media (max-width: 420px) {
+	.header-inner {
+		width: calc(100% - 18px) !important;
+		gap: 5px !important;
+	}
+	.brand-wordmark {
+		font-size: clamp(19px, 6vw, 24px) !important;
+	}
+	.header .theme-toggle {
+		gap: 5px !important;
+		padding: 0 7px !important;
+	}
+	.header .theme-toggle-label {
+		font-size: clamp(9px, 2.8vw, 10px) !important;
+	}
+	.header .header-cta {
+		padding-inline: clamp(6px, 2vw, 9px) !important;
+		font-size: clamp(9px, 2.8vw, 10px) !important;
+	}
+	.hero-editorial .hero-inner {
+		padding-inline: 16px !important;
+	}
+	.hero-editorial .hero-greeting {
+		top: 9% !important;
+		font-size: clamp(60px, 16.5vw, 76px) !important;
+	}
+	.hero-editorial .hero-photo-wrap {
+		top: 38% !important;
+		height: 53% !important;
+	}
+	.hero-editorial .availability {
+		top: 56% !important;
+		max-width: 66%;
+		font-size: 8px !important;
+	}
+	.hero-editorial h1 {
+		bottom: 19% !important;
+		font-size: clamp(48px, 13.5vw, 58px) !important;
+	}
+	.hero-editorial .hero-actions {
+		bottom: 7.5% !important;
+		gap: 5px !important;
+	}
+	.hero-editorial .hero-actions a {
+		padding-inline: 8px !important;
+		font-size: 9px !important;
+	}
+	.hero-editorial .hero-socials {
+		bottom: 2% !important;
+		gap: 5px !important;
+	}
+	.hero-editorial .hero-socials > a {
+		width: 29px !important;
+		height: 29px !important;
+		min-width: 29px !important;
+		min-height: 29px !important;
+		flex-basis: 29px !important;
+	}
+	.about-focus-cards article {
+		padding: 13px !important;
+	}
+	.github-profile-panel {
+		grid-template-columns: 58px minmax(0, 1fr) !important;
+		gap: 9px !important;
+	}
+	.github-logo {
+		width: 58px !important;
+		height: 58px !important;
+	}
+	.github-feature-copy h3 {
+		font-size: 17px !important;
+	}
+	.github-cta {
+		font-size: 11px !important;
+	}
+	.github-stats > div {
+		grid-template-columns: 26px minmax(0, 1fr) !important;
+		padding: 7px 6px !important;
+	}
+	.github-stats > div > i {
+		width: 25px !important;
+		height: 25px !important;
+		font-size: 13px !important;
+	}
+	.github-stat-copy small {
+		white-space: normal !important;
+	}
+	.footer-main {
+		width: calc(100% - 26px) !important;
+	}
+	.footer-bottom {
+		width: calc(100% - 26px) !important;
+	}
+}
+
+@media (min-width: 641px) and (max-width: 800px) {
+	.about-focus-cards {
+		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+	}
+	.about-portrait {
+		width: clamp(150px, 26vw, 205px) !important;
+	}
+	.github-profile-panel {
+		grid-template-columns: 112px minmax(0, 1fr) !important;
+	}
+	.github-logo {
+		width: 112px !important;
+		height: 112px !important;
+	}
+	.repository-card {
+		width: clamp(240px, 42vw, 320px) !important;
+		min-width: clamp(240px, 42vw, 320px) !important;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.repository-track {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+	}
+}
+
+/* Reflow the hero into real rows on phones; absolute desktop positioning made
+   the portrait, headline, and buttons compete for the same space. */
+@media (max-width: 800px) {
+	.hero.hero-stage.hero-editorial {
+		min-height: 0 !important;
+		height: auto !important;
+		padding: 0 !important;
+	}
+	.hero-editorial .hero-inner {
+		display: grid !important;
+		grid-template-columns: minmax(0, 1fr) !important;
+		grid-template-rows:
+			clamp(40px, 10vw, 56px) minmax(280px, clamp(300px, 43svh, 410px))
+			auto auto auto auto !important;
+		align-content: start !important;
+		gap: clamp(8px, 2.4vw, 14px) !important;
+		width: min(100% - 32px, 560px) !important;
+		min-height: 0 !important;
+		height: auto !important;
+		margin-inline: auto !important;
+		padding: clamp(6px, 1.8vh, 14px) 0 clamp(22px, 5vh, 38px) !important;
+	}
+	.hero-editorial .hero-copy {
+		display: contents !important;
+	}
+	.hero-editorial .hero-greeting {
+		position: absolute !important;
+		z-index: 1 !important;
+		grid-row: 1;
+		top: clamp(34px, 9vw, 48px) !important;
+		left: 50% !important;
+		width: max-content !important;
+		max-width: 100%;
+		transform: translateX(-50%) !important;
+		text-align: center;
+		font-size: clamp(62px, 15vw, 108px) !important;
+		line-height: 0.86 !important;
+	}
+	.hero-editorial .hero-photo-wrap {
+		position: relative !important;
+		z-index: 2 !important;
+		grid-row: 2;
+		inset: auto !important;
+		justify-self: center;
+		width: min(100%, 390px) !important;
+		height: 100% !important;
+		transform: translateY(clamp(-48px, -5svh, -40px)) !important;
+	}
+	.hero-editorial .hero-visual {
+		display: grid !important;
+		width: 100% !important;
+		height: 100% !important;
+		place-items: end center !important;
+	}
+	.hero-editorial .hero-photo {
+		position: relative !important;
+		inset: auto !important;
+		display: block;
+		width: auto !important;
+		height: 100% !important;
+		max-width: 100% !important;
+		object-fit: contain !important;
+		object-position: center bottom !important;
+		transform: none !important;
+	}
+	.hero-editorial .availability {
+		position: relative !important;
+		grid-row: 3;
+		top: auto !important;
+		left: auto !important;
+		justify-self: start;
+		max-width: 100% !important;
+		transform: none !important;
+		padding: 9px 13px !important;
+		font-size: clamp(9px, 2.7vw, 11px) !important;
+	}
+	.hero-editorial h1 {
+		position: relative !important;
+		grid-row: 4;
+		inset: auto !important;
+		width: 100% !important;
+		font-size: clamp(48px, 13.5vw, 82px) !important;
+		line-height: 0.82 !important;
+		letter-spacing: -0.065em !important;
+		text-align: left;
+	}
+	.hero-editorial h1 span {
+		white-space: nowrap !important;
+	}
+	.hero-editorial .hero-actions {
+		position: relative !important;
+		grid-row: 5;
+		inset: auto !important;
+		display: flex !important;
+		flex-flow: row wrap !important;
+		align-items: center;
+		gap: 8px !important;
+		margin: 0 !important;
+	}
+	.hero-editorial .hero-actions a {
+		min-height: clamp(38px, 10vw, 46px) !important;
+		padding-inline: clamp(11px, 3vw, 16px) !important;
+		font-size: clamp(11px, 3vw, 13px) !important;
+	}
+	.hero-editorial .hero-socials {
+		position: relative !important;
+		grid-row: 6;
+		inset: auto !important;
+		display: flex !important;
+		flex-direction: row !important;
+		justify-content: flex-start !important;
+		gap: 8px !important;
+		margin: 0 !important;
+		transform: none !important;
+	}
+	.hero-editorial .hero-socials > a {
+		width: 36px !important;
+		height: 36px !important;
+		min-width: 36px !important;
+		min-height: 36px !important;
+		flex-basis: 36px !important;
+	}
+	.hero-editorial .hero-side-copy,
+	.hero-editorial .hero-scroll-cue {
+		display: none !important;
+	}
+
+	.about-layout {
+		display: flex !important;
+		flex-direction: column !important;
+		align-items: stretch !important;
+		gap: clamp(18px, 5vw, 26px) !important;
+	}
+	.about-portrait {
+		order: 0 !important;
+		display: grid !important;
+		width: 100% !important;
+		height: clamp(150px, 48vw, 220px) !important;
+		min-height: 0 !important;
+		aspect-ratio: auto !important;
+		margin: 0 auto !important;
+	}
+	.about-portrait .portrait-ring {
+		width: clamp(132px, 39vw, 190px) !important;
+		height: clamp(132px, 39vw, 190px) !important;
+		min-width: 0 !important;
+		min-height: 0 !important;
+		aspect-ratio: 1 / 1 !important;
+		padding: clamp(5px, 1.8vw, 9px) !important;
+	}
+	.about-portrait .portrait-ring img {
+		width: 100% !important;
+		height: 100% !important;
+		aspect-ratio: 1 / 1 !important;
+		object-fit: cover !important;
+	}
+	.about-portrait::before {
+		width: clamp(145px, 45vw, 205px) !important;
+		height: auto !important;
+		aspect-ratio: 1 / 1 !important;
+	}
+	.about-portrait::after {
+		width: clamp(160px, 51vw, 230px) !important;
+		height: auto !important;
+		aspect-ratio: 1 / 1 !important;
+	}
+	.about-portrait .portrait-halo {
+		width: clamp(125px, 38vw, 180px) !important;
+		height: auto !important;
+		aspect-ratio: 1 / 1 !important;
+	}
+	.about-content {
+		order: 1 !important;
+	}
+	.about-copy {
+		display: grid !important;
+		grid-template-columns: minmax(0, 1fr) !important;
+		grid-auto-flow: row !important;
+		justify-items: stretch !important;
+		gap: clamp(10px, 3vw, 16px) !important;
+		width: 100% !important;
+	}
+	.about-copy > p {
+		width: 100% !important;
+		max-width: none !important;
+	}
+	.about-copy > p,
+	.about-header > p {
+		text-align: justify !important;
+		text-justify: inter-word !important;
+		word-spacing: normal !important;
+		line-height: 1.4 !important;
+	}
+
+	.contact-channel-row {
+		display: grid !important;
+		grid-auto-flow: row !important;
+		grid-template-columns: repeat(
+			auto-fit,
+			minmax(min(100%, 230px), 1fr)
+		) !important;
+		grid-auto-columns: auto !important;
+		overflow: visible !important;
+		padding: 0 !important;
+	}
+	.contact-channel-card {
+		min-width: 0 !important;
+		width: 100%;
+	}
+}
+
+@media (max-width: 420px) {
+	.hero-editorial .hero-inner {
+		width: calc(100% - clamp(24px, 8vw, 34px)) !important;
+	}
+	.hero-editorial .hero-actions a {
+		flex: 1 1 auto;
+	}
+	.about-header > p {
+		line-height: 1.55 !important;
+	}
+}
+
+/* Keep repository marquee animation seamless on touch screens. */
+@media (max-width: 800px) {
+	.repository-grid.repository-marquee {
+		overflow: hidden !important;
+	}
+	.repository-row {
+		width: 100% !important;
+		overflow: hidden !important;
+		container-type: inline-size;
+	}
+	.repository-track,
+	.repository-row-left .repository-track,
+	.repository-row-right .repository-track {
+		display: flex !important;
+		width: max-content !important;
+		gap: 0 !important;
+		will-change: transform !important;
+	}
+	.repository-set {
+		display: flex !important;
+		flex: 0 0 auto !important;
+		width: max-content !important;
+		gap: clamp(10px, 2.5vw, 14px) !important;
+	}
+	.repository-row-left .repository-track {
+		transform: translateX(0);
+		animation: repository-scroll-left var(--repository-scroll-duration, 36s)
+			linear infinite !important;
+	}
+	.repository-row-right .repository-track {
+		transform: translateX(-50%);
+		animation: repository-scroll-right var(--repository-scroll-duration, 36s)
+			linear infinite !important;
+	}
+	.repository-set {
+		padding-right: 0 !important;
+	}
+	.repository-set-duplicate {
+		display: flex !important;
+	}
+	.repository-set .repository-card {
+		flex: 0 0 clamp(230px, 78vw, 330px) !important;
+		width: clamp(230px, 78vw, 330px) !important;
+		min-width: clamp(230px, 78vw, 330px) !important;
+		box-sizing: border-box !important;
+	}
+}
+
+/* Small, swipeable card pairs for narrow screens. Each horizontal page keeps
+   two cards stacked vertically instead of making a long one-by-one list. */
+.site-footer .footer-main {
+	row-gap: clamp(16px, 1.6vw, 22px) !important;
+}
+.site-footer .footer-column {
+	gap: 6px !important;
+}
+.site-footer .footer-column h2 {
+	margin-bottom: 0 !important;
+}
+.site-footer .footer-column a,
+.site-footer .footer-column button {
+	line-height: 1.25;
+}
+
+@media (min-width: 801px) {
+	#contact .contact-inner {
+		grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr) !important;
+		gap: clamp(14px, 1.8vw, 26px) !important;
+	}
+	#contact .contact-highlights {
+		display: grid !important;
+		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+		align-items: center !important;
+		gap: clamp(12px, 1.6vw, 20px) !important;
+	}
+	#contact .contact-highlights > div {
+		min-width: 0;
+		gap: 8px !important;
+	}
+	#contact .contact-highlights > div > i {
+		width: 36px !important;
+		height: 36px !important;
+		flex-basis: 36px !important;
+		font-size: 14px !important;
+	}
+	#contact .contact-highlights strong {
+		font-size: clamp(9px, 0.85vw, 12px) !important;
+		white-space: nowrap !important;
+	}
+	#contact .contact-highlights small {
+		font-size: clamp(8px, 0.75vw, 10px) !important;
+		white-space: nowrap !important;
+	}
+	#contact .contact-form {
+		padding: clamp(16px, 1.7vw, 24px) !important;
+	}
+	#contact .contact-form-heading {
+		margin-bottom: 12px !important;
+	}
+	#contact .contact-form-fields {
+		gap: 10px 14px !important;
+	}
+	#contact .contact-form-fields input,
+	#contact .contact-form-fields textarea {
+		padding: 10px 12px !important;
+	}
+	#contact .contact-form-fields input::placeholder,
+	#contact .contact-form-fields textarea::placeholder {
+		font-size: 13px !important;
+	}
+	#contact .contact-form-fields textarea {
+		min-height: 88px !important;
+	}
+	#contact .contact-submit {
+		min-height: 44px !important;
+		margin-top: 12px !important;
+	}
+	#contact .contact-form-note {
+		margin-top: 7px !important;
+	}
+}
+
+@media (max-width: 800px) {
+	.about-focus-cards,
+	.contact-channel-row {
+		display: grid !important;
+		grid-auto-flow: column !important;
+		grid-template-columns: none !important;
+		grid-template-rows: repeat(2, minmax(0, 1fr)) !important;
+		grid-auto-columns: clamp(205px, 68vw, 270px) !important;
+		align-items: stretch;
+		gap: clamp(8px, 2.5vw, 12px) !important;
+		max-width: 100%;
+		overflow-x: auto !important;
+		overflow-y: hidden !important;
+		padding: 2px 2px 10px !important;
+		scroll-snap-type: x mandatory;
+		overscroll-behavior-x: contain;
+		-webkit-overflow-scrolling: touch;
+	}
+	.about-focus-cards article,
+	.contact-channel-card {
+		width: 100% !important;
+		min-width: 0 !important;
+		min-height: 0 !important;
+		scroll-snap-align: start;
+	}
+	.about-focus-cards article {
+		min-height: clamp(112px, 31vw, 142px) !important;
+		align-items: flex-start !important;
+		gap: 9px !important;
+		padding: clamp(11px, 3vw, 15px) !important;
+	}
+	.about-focus-cards .about-card-icon {
+		width: clamp(34px, 9vw, 42px) !important;
+		height: clamp(34px, 9vw, 42px) !important;
+		flex: 0 0 clamp(34px, 9vw, 42px) !important;
+		font-size: clamp(15px, 4vw, 18px) !important;
+	}
+	.about-focus-cards h3 {
+		font-size: clamp(12px, 3.5vw, 14px) !important;
+		line-height: 1.3 !important;
+	}
+	.about-focus-cards p {
+		font-size: clamp(10px, 3vw, 12px) !important;
+		line-height: 1.4 !important;
+	}
+	.contact-channel-card {
+		min-height: clamp(68px, 19vw, 82px) !important;
+		gap: 9px !important;
+		padding: clamp(9px, 2.8vw, 12px) !important;
+		border-radius: 14px !important;
+	}
+	.contact-channel-icon {
+		width: clamp(32px, 8.5vw, 38px) !important;
+		height: clamp(32px, 8.5vw, 38px) !important;
+		flex-basis: clamp(32px, 8.5vw, 38px) !important;
+		font-size: 14px !important;
+	}
+	.contact-channel-card strong {
+		font-size: clamp(11px, 3.2vw, 13px) !important;
+	}
+	.contact-channel-card small {
+		font-size: clamp(9px, 2.7vw, 11px) !important;
+	}
+
+	.footer-main {
+		grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+		column-gap: clamp(6px, 2vw, 10px) !important;
+		row-gap: clamp(10px, 3vw, 16px) !important;
+	}
+	.footer-brand-block {
+		grid-column: 1 / -1 !important;
+	}
+	.footer-column {
+		min-width: 0 !important;
+		gap: 4px !important;
+	}
+	.footer-column h2 {
+		font-size: clamp(9px, 2.8vw, 12px) !important;
+		overflow-wrap: anywhere;
+	}
+	.footer-column a,
+	.footer-column button {
+		min-width: 0;
+		gap: 4px !important;
+		font-size: clamp(8px, 2.5vw, 11px) !important;
+		line-height: 1.3;
+		overflow-wrap: anywhere;
+	}
+	.footer-column a i,
+	.footer-column button i {
+		width: 12px !important;
+		flex: 0 0 12px;
+		font-size: clamp(10px, 2.8vw, 12px) !important;
+	}
+}
+
+/* About feature cards: four compact rows, no clipped second column. */
+.repository-grid.repository-marquee {
+	gap: clamp(8px, 0.8vw, 10px) !important;
+}
+.repository-set {
+	gap: clamp(8px, 0.8vw, 10px) !important;
+}
+.skills.section {
+	padding-bottom: clamp(32px, 4vw, 56px) !important;
+}
+.work.section {
+	padding-top: clamp(28px, 3.5vw, 44px) !important;
+}
+.work.section {
+	padding-bottom: clamp(32px, 3.5vw, 48px) !important;
+}
+.contact {
+	padding-top: clamp(40px, 5vw, 68px) !important;
+}
+
+@media (max-width: 800px) {
+	.skills.section {
+		padding-bottom: clamp(18px, 4vw, 26px) !important;
+	}
+	.work.section {
+		padding-top: clamp(18px, 4vw, 26px) !important;
+	}
+	.work.section {
+		padding-bottom: clamp(14px, 3.5vw, 22px) !important;
+	}
+	.contact {
+		padding-top: clamp(26px, 6vw, 38px) !important;
+	}
+	#contact .contact-intro h2 {
+		font-size: clamp(34px, 10vw, 46px) !important;
+		line-height: 1 !important;
+		white-space: nowrap;
+	}
+	#contact .contact-intro h2 br {
+		display: none !important;
+	}
+	#contact .contact-intro h2 em {
+		display: inline !important;
+	}
+	#contact .contact-highlights {
+		display: grid !important;
+		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+		align-items: center !important;
+		gap: clamp(8px, 2.5vw, 12px) !important;
+	}
+	#contact .contact-highlights > div {
+		min-width: 0;
+		gap: 8px !important;
+	}
+	#contact .contact-highlights > div > i {
+		width: 34px !important;
+		height: 34px !important;
+		flex-basis: 34px !important;
+		font-size: 13px !important;
+	}
+	#contact .contact-highlights > div span {
+		min-width: 0;
+	}
+	#contact .contact-highlights strong {
+		font-size: clamp(9px, 2.8vw, 12px) !important;
+		white-space: normal !important;
+	}
+	#contact .contact-highlights small {
+		font-size: clamp(8px, 2.4vw, 10px) !important;
+		white-space: normal !important;
+	}
+	#contact .contact-highlights > div:nth-child(3) {
+		grid-column: auto;
+		justify-self: stretch;
+		width: auto;
+	}
+	#contact .contact-form {
+		padding: clamp(12px, 3vw, 16px) !important;
+	}
+	#contact .contact-form-heading {
+		margin-bottom: 12px !important;
+	}
+	#contact .contact-form-fields {
+		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+		gap: 9px clamp(8px, 2.5vw, 12px) !important;
+	}
+	#contact .contact-form-fields .message-field {
+		grid-column: 1 / -1 !important;
+	}
+	#contact .contact-form-fields label {
+		gap: 5px !important;
+		font-size: 12px !important;
+	}
+	#contact .contact-form-fields input,
+	#contact .contact-form-fields textarea {
+		padding: 8px 10px !important;
+		border-radius: 10px !important;
+		font-size: 16px !important;
+		line-height: 1.25 !important;
+	}
+	#contact .contact-form-fields input::placeholder,
+	#contact .contact-form-fields textarea::placeholder {
+		font-size: 13px !important;
+	}
+	#contact .contact-form-fields input {
+		min-height: 40px !important;
+	}
+	#contact .contact-form-fields textarea {
+		min-height: clamp(82px, 23vw, 100px) !important;
+	}
+	#contact .contact-submit {
+		min-height: 42px !important;
+		margin-top: 12px !important;
+		font-size: 13px !important;
+	}
+	#contact .contact-form-note {
+		margin-top: 7px !important;
+		font-size: 9px !important;
+	}
+	.repository-grid.repository-marquee {
+		gap: 6px !important;
+	}
+	.repository-set {
+		gap: 6px !important;
+	}
+	.contribution-week {
+		grid-template-rows: repeat(7, 10px) !important;
+		grid-auto-columns: 10px !important;
+		gap: 3px !important;
+	}
+	.contribution-cell {
+		width: 10px !important;
+		height: 10px !important;
+		min-width: 10px !important;
+		aspect-ratio: 1 / 1 !important;
+		border-radius: 2px !important;
+	}
+	.about-focus-cards {
+		grid-auto-flow: row !important;
+		grid-template-columns: minmax(0, 1fr) !important;
+		grid-template-rows: none !important;
+		grid-auto-columns: auto !important;
+		overflow: visible !important;
+		scroll-snap-type: none !important;
+		padding: 0 !important;
+	}
+	.about-focus-cards article {
+		display: grid !important;
+		grid-template-columns: clamp(32px, 9vw, 40px) minmax(0, 1fr) !important;
+		align-items: center !important;
+		min-height: clamp(62px, 16vw, 72px) !important;
+		gap: clamp(8px, 2.5vw, 12px) !important;
+		padding: clamp(8px, 2.3vw, 11px) !important;
+	}
+	.about-focus-cards .about-card-icon {
+		width: clamp(32px, 9vw, 40px) !important;
+		height: clamp(32px, 9vw, 40px) !important;
+		flex: 0 0 clamp(32px, 9vw, 40px) !important;
+		font-size: clamp(14px, 3.8vw, 17px) !important;
+	}
+	.about-focus-cards h3 {
+		font-size: clamp(12px, 3.4vw, 14px) !important;
+		line-height: 1.2 !important;
+	}
+	.about-focus-cards p {
+		font-size: clamp(10px, 2.9vw, 12px) !important;
+		line-height: 1.25 !important;
+	}
+
+	.github-stats {
+		grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+		gap: clamp(4px, 1.5vw, 8px) !important;
+	}
+	.github-stats > div {
+		display: flex !important;
+		min-width: 0 !important;
+		min-height: clamp(68px, 18vw, 82px) !important;
+		flex-direction: column !important;
+		align-items: center !important;
+		justify-content: center !important;
+		gap: 3px !important;
+		padding: 6px 3px !important;
+		text-align: center !important;
+	}
+	.github-stats > div > i {
+		width: clamp(20px, 6vw, 26px) !important;
+		height: clamp(20px, 6vw, 26px) !important;
+		font-size: clamp(13px, 3.8vw, 17px) !important;
+	}
+	.github-stat-copy {
+		min-width: 0 !important;
+		gap: 0 !important;
+		text-align: center !important;
+	}
+	.github-stat-copy strong {
+		font-size: clamp(12px, 3.5vw, 15px) !important;
+		line-height: 1.1 !important;
+	}
+	.github-stat-copy small {
+		font-size: clamp(7px, 2.3vw, 9px) !important;
+		line-height: 1.1 !important;
+		white-space: normal !important;
+	}
+}
+
+/* Keep all four contact highlights in a balanced 2 x 2 layout. */
+#contact .contact-highlights {
+	display: grid !important;
+	grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+	align-items: center !important;
+}
+#contact .contact-highlights > div {
+	grid-column: auto !important;
+	justify-self: stretch !important;
+	width: auto !important;
+	max-width: none !important;
+}
+
+/* Center skill chips within each toolkit group, matching the Tech Stack row. */
+.skills-inner .skill-chips {
+	justify-content: center !important;
+}
+
+@media (max-width: 800px) {
+	.hero-editorial .hero-inner {
+		padding-bottom: 0 !important;
+	}
+	#about.about {
+		padding-top: 8px !important;
+	}
+	.hero-editorial .availability {
+		z-index: 4 !important;
+		transform: translateY(-110px) !important;
+		margin-bottom: 0 !important;
+	}
+	.hero-editorial h1 {
+		transform: translateY(-70px) !important;
+		z-index: 4 !important;
+	}
+	.hero-editorial .hero-actions {
+		transform: translateY(-54px) !important;
+	}
+	.hero-editorial .hero-socials {
+		transform: translateY(-54px) !important;
+	}
+	#skills .skills-root > strong {
+		min-height: clamp(48px, 12vw, 56px) !important;
+		padding: 8px 14px !important;
+		font-size: clamp(16px, 4.4vw, 19px) !important;
+		line-height: 1.1 !important;
+	}
+	#about.about {
+		padding-top: 0 !important;
+		margin-top: -56px !important;
+	}
+	#about .about-layout {
+		gap: clamp(18px, 4vw, 24px) !important;
+	}
+	#about .about-portrait {
+		height: clamp(250px, 68vw, 300px) !important;
+	}
+}
